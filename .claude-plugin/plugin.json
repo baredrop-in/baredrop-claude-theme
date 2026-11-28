@@ -1,7 +1,7 @@
 {
   "name": "baredrop-themes",
-  "version": "2.0.0",
-  "description": "Dark-myth themes for the Claude desktop app from the BareDrop worlds: moving backdrops, torch-lit message frames, and warden NPCs that show what Claude is doing.",
+  "version": "3.0.0",
+  "description": "BareDrop themes for the Claude desktop app: Throne of Storms (Singhasan) and The Drowned Manor (Hollowmere), with moving backdrops, event cards and the games' characters narrating what Claude does.",
   "author": {
     "name": "BareDrop"
   },
@@ -22,16 +22,18 @@
     "theme": {
       "type": "string",
       "title": "Theme",
-      "description": "Which theme to show. Starter is a neutral blank to design from.",
+      "description": "singhasan: Throne of Storms. hollowmere: The Drowned Manor. starter: a neutral blank.",
       "options": [
+        "singhasan",
+        "hollowmere",
         "starter"
       ],
-      "default": "starter"
+      "default": "singhasan"
     },
     "particles": {
       "type": "string",
       "title": "Background particles",
-      "description": "How much drifts across the background.",
+      "description": "Rain, embers and motes in the backdrop.",
       "options": [
         "off",
         "sparse",
@@ -40,23 +42,46 @@
       ],
       "default": "normal"
     },
-    "npcs": {
+    "characters": {
       "type": "boolean",
-      "title": "Warden NPCs",
-      "description": "Wardens in the strip above the prompt, while Claude thinks, and beside questions.",
+      "title": "Characters",
+      "description": "The gods, the Herald and the wardens in the band, the spinner, cards and questions.",
       "default": true
+    },
+    "drama": {
+      "type": "string",
+      "title": "Drama",
+      "description": "cinematic: every moment. quiet: band and spinner, plus the Storm/Hunt and the Court/Salt Line. off: none.",
+      "options": [
+        "off",
+        "quiet",
+        "cinematic"
+      ],
+      "default": "cinematic"
+    },
+    "scares": {
+      "type": "string",
+      "title": "Scares (Hollowmere)",
+      "description": "full: glimpses and the hunt stride. glimpses: glimpses and flicker only. off: cards only.",
+      "options": [
+        "off",
+        "glimpses",
+        "full"
+      ],
+      "default": "full"
     },
     "clickSparks": {
       "type": "boolean",
       "title": "Sparks on click",
-      "description": "A flare of sparks where you click the bare background.",
+      "description": "A flare where you click the bare background.",
       "default": true
     },
     "sound": {
       "type": "boolean",
-      "title": "Ambience",
-      "description": "A very quiet hum and soft cues; the desktop app plays them once you press the speaker in the title bar.",
+      "title": "Sound",
+      "description": "Ambience and cues; the desktop app plays them once you press the speaker in the title bar.",
       "default": true
     }
-  }
+  },
+  "types": "./types/index.d.ts"
 }
