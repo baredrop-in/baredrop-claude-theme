@@ -22,6 +22,38 @@ Answer `y` to add the marketplace, then pick a scope (user scope applies it ever
 claude plugin install baredrop-themes --marketplace baredrop-in/baredrop-claude-theme
 ```
 
+Then start a new session: the plugin loads when a session starts. Send `/baredrop-theme` to confirm it is lit. Pick a theme with `/singhasan` or `/hollowmere`, or set the default in the plugin's settings.
+
+## How it works
+
+Every tool Claude calls is an event the theme listens to.
+
+1. **The call is mapped.**
+   - In Singhasan, each tool belongs to a god or the Herald: an edit is Aurex, a shell command Titanor, a web search Vocaro, a task update Fidelion, a file read the Herald.
+   - In Hollowmere, each tool leaves one kind of evidence: a shell command rings the Bell, a file read leaves Frost.
+2. **The turn keeps count.** Counts reset when you send a new prompt.
+   - A god with 1–2 calls this turn shows only in the lightning. At 3–4 it is a shadow with lit eyes, and at 5 or more it rises with a beam onto the island.
+   - The god with the most calls holds the turn (ties go to the latest).
+   - In Hollowmere the evidence words in the band light up as they are found, and the status line says how many ghosts still fit.
+3. **Something happens, and the director picks a moment.** A first call of a kind, a subagent sailing, a question, a completed task, an error, a compaction, an interrupt or the end of a turn each has its own moment (see [The moments](#the-moments)).
+4. **The moment plays up the drama ladder**, never covering your work:
+
+   | Rung | Where | When |
+   | --- | --- | --- |
+   | Ambient | the backdrop: rain, fog, distant lightning, idle figures | always, never bright |
+   | The band | above the prompt: one figure and one line | what is happening now |
+   | The spinner | the figure who owns the current step, with a themed verb | while Claude works |
+   | Event card | a character steps into the transcript and explains | at most one per 20 s; errors always |
+   | Cinematic | the backdrop takes over for 2–4 s | rare; a click skips it |
+
+5. **At the end of the turn**, Singhasan crowns the holder: a big turn ends in the Ascension, any other with "Aurex held the turn". Hollowmere names the ghost from the three most used kinds of evidence and writes its page in the Ghost Journal.
+
+**Guards:**
+- Nothing scary or bright plays while a question or permission prompt waits.
+- At most one bright flash every 4.2 s.
+- Reduced motion (your system setting) makes the whole scene still.
+- `drama` set to `quiet` keeps only the band, the spinner, errors and questions; `off` keeps the look with no moments.
+
 ## The characters
 
 ### Singhasan · Throne of Storms
@@ -136,6 +168,47 @@ In the plugin's config menu, under `baredrop-themes`:
 | `/baredrop-journal` | Open the Ghost Journal |
 | `/baredrop-drama [off\|quiet\|cinematic]` | Set how much drama |
 | `/baredrop-preview <moment>` | Play any moment now (for testing and screenshots) |
+
+## Updating
+
+```
+claude plugin marketplace update baredrop-claude-theme
+claude plugin update baredrop-themes@baredrop-claude-theme
+```
+
+Then start a new session. `plugin update` only installs a newer **version**: if `plugin.json` kept the same version number, it reports "already at the latest version" and keeps the old files. In that case reinstall:
+
+```
+claude plugin uninstall baredrop-themes@baredrop-claude-theme
+claude plugin install baredrop-themes@baredrop-claude-theme
+```
+
+When you change the plugin yourself, bump `version` in `.claude-plugin/plugin.json` before pushing so everyone's `plugin update` picks it up.
+
+## Troubleshooting
+
+| You see | Do this |
+| --- | --- |
+| No theme at all | Start a new session; the plugin loads only at session start. Then run `/baredrop-theme`: it says whether the app is drawing the theme, and why not if it isn't. |
+| `/baredrop-theme` is not a command | The plugin isn't loaded in this session. Check `claude plugin list` shows `baredrop-themes` as enabled, then start a new session. |
+| "sent, but nothing here draws themes" | The surface you are on draws no themes, such as the terminal or an editor. The full look is for the Claude desktop app. |
+| Colours but no characters | Turn on `characters` in the settings. Also check `drama` isn't `off`, and that the theme is `singhasan` or `hollowmere`; `starter` has no cast. |
+| No sound | Press the speaker in the session's title bar; the desktop app plays theme sound only after that. Check `sound` is on. |
+| Too much going on | Set `drama` to `quiet` and `particles` to `sparse` or `off`, and turn `clickSparks` off. In Hollowmere, set `scares` to `glimpses` or `off`. |
+| Old behaviour after an update | See [Updating](#updating): reinstall if the version number didn't change. |
+| To test a moment | `/baredrop-preview <moment>` plays any of the 18 on demand. |
+
+## Known limits
+
+- **Not themeable by design:** permission prompts, code blocks and the message box keep the app's own look.
+- **Terminal:** it draws no backdrop, card art or styles. It gets text only (glyphs, verbs, the band as text).
+- **Tool rows:** there is no coloured left edge, because the app has no one-sided border; a coloured `▌` glyph stands in for it.
+- **Sound:** only the app's own cue slots exist (send, tool, done, ask, error, compact, click). A god's or evidence's note plays by swapping the tool cue. Moments with no slot are silent: the fleet's rope creak, the province horn, the conspiracy glide, the agents' footsteps and the snuffed lantern's breath.
+- **Notifications:** the app tells a theme nothing about window focus. A long turn's notification is held back briefly and dropped if you come back before it fires, rather than sent only when the window is unfocused.
+- **Skipping a cinematic:** a click on the bare backdrop skips it; a key press can't, as no key event reaches a theme.
+- **Spinner:** on desktop the figure-and-verb spinner replaces the app's line, so its elapsed time and token count don't show. The terminal keeps them.
+- **Under the logo:** the theme's line rides on the first existing notice, because a theme can't add a notice of its own.
+- **Code theme:** the theme doesn't set a code highlighting theme.
 
 ## Developing
 
