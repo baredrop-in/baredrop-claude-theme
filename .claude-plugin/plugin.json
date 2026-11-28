@@ -1,10 +1,17 @@
 {
   "name": "baredrop-themes",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "Dark-myth themes for the Claude desktop app from the BareDrop worlds: moving backdrops, torch-lit message frames, and warden NPCs that show what Claude is doing.",
-  "author": { "name": "BareDrop" },
+  "author": {
+    "name": "BareDrop"
+  },
   "license": "MIT",
-  "keywords": ["theme", "dark", "fantasy", "baredrop"],
+  "keywords": [
+    "theme",
+    "dark",
+    "fantasy",
+    "baredrop"
+  ],
   "userConfig": {
     "enabled": {
       "type": "boolean",
@@ -15,15 +22,22 @@
     "theme": {
       "type": "string",
       "title": "Theme",
-      "description": "dark-myth (embers over a hearth), hollowmere (lantern and ghost motes), singhasan-storm (slate night and rain).",
-      "options": ["dark-myth", "hollowmere", "singhasan-storm"],
-      "default": "dark-myth"
+      "description": "Which theme to show. Starter is a neutral blank to design from.",
+      "options": [
+        "starter"
+      ],
+      "default": "starter"
     },
     "particles": {
       "type": "string",
       "title": "Background particles",
       "description": "How much drifts across the background.",
-      "options": ["off", "sparse", "normal", "dense"],
+      "options": [
+        "off",
+        "sparse",
+        "normal",
+        "dense"
+      ],
       "default": "normal"
     },
     "npcs": {

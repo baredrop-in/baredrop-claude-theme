@@ -30,7 +30,7 @@ function readConfig(o: PluginOptions): Config {
 
   return {
     enabled: o.enabled !== false,
-    theme: isThemeId(o.theme) ? o.theme : 'dark-myth',
+    theme: isThemeId(o.theme) ? o.theme : 'starter',
     particles: particles === 'off' || particles === 'sparse' || particles === 'dense' ? particles : 'normal',
     npcs: o.npcs !== false,
     clickSparks: o.clickSparks !== false,
@@ -100,11 +100,8 @@ export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'baredrop-theme',
-      description: 'Light the BareDrop theme: dark-myth, hollowmere, singhasan-storm, or off',
+      description: 'Light the BareDrop theme (give a theme name to switch, or off)',
     })
-    await $.command.register({ name: 'dark-myth', description: 'BareDrop theme: the Arena, embers over a hearth' })
-    await $.command.register({ name: 'hollowmere', description: 'BareDrop theme: one lantern, pale-violet ghost motes' })
-    await $.command.register({ name: 'singhasan-storm', description: 'BareDrop theme: slate-blue night, bronze, slow rain' })
 
     if (isOn) {
       await applyTheme($)
@@ -113,7 +110,7 @@ export const register: Register = (on, options) => {
     return next(e)
   })
 
-  // /baredrop-theme [dark-myth | hollowmere | singhasan-storm | off]
+  // /baredrop-theme [<theme id> | off]
   on('command.run', { command: 'baredrop-theme' }, async ($, e) => {
     const arg = String(e.args ?? '').trim()
 
@@ -125,16 +122,12 @@ export const register: Register = (on, options) => {
     }
 
     if (arg !== '' && !isThemeId(arg)) {
-      return { text: `No theme called "${arg}". Try dark-myth, hollowmere or singhasan-storm.` }
+      return { text: `No theme called "${arg}". Try starter.` }
     }
 
     return { text: await switchTheme($, isThemeId(arg) ? arg : cfg.theme) }
   })
 
-  // One command per theme, so /hollowmere works on its own.
-  on('command.run', { command: 'dark-myth' }, async $ => ({ text: await switchTheme($, 'dark-myth') }))
-  on('command.run', { command: 'hollowmere' }, async $ => ({ text: await switchTheme($, 'hollowmere') }))
-  on('command.run', { command: 'singhasan-storm' }, async $ => ({ text: await switchTheme($, 'singhasan-storm') }))
 
   // ── The backdrop: the theme's particles, and a flare where you click ──
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
@@ -144,7 +137,7 @@ export const register: Register = (on, options) => {
 
     const { Svg } = $.ui.resolve(e)
 
-    return <Svg source={buildScene(THEMES[cfg.theme].scene, cfg.particles, burst)} alt="A moving dark-myth backdrop" />
+    return <Svg source={buildScene(THEMES[cfg.theme].scene, cfg.particles, burst)} alt="A moving theme backdrop" />
   })
 
   on('ui.pointer', ($, e, next) => {

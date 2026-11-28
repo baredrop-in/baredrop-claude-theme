@@ -1,16 +1,16 @@
 # BareDrop themes for Claude
 
-Dark-myth themes for the Claude desktop app, taken from the BareDrop worlds. Each theme restyles the whole app and adds a moving backdrop, torch-lit message frames, and warden NPCs that show what Claude is doing.
+Themes for the Claude desktop app from the BareDrop worlds. Each theme restyles the whole app, with a moving backdrop, framed messages and warden NPCs that show what Claude is doing.
 
 | Theme | Look |
 | --- | --- |
-| `dark-myth` | The Arena: night and stone, a hearth glow below, embers rising, bronze edges |
-| `hollowmere` | The drowned province: one lantern in the dark, pale-violet motes of the dead |
-| `singhasan-storm` | The storm over the throne: slate-blue night, bronze, slow rain |
+| `starter` | A neutral blank to design from: plain dark grays, faint drifting motes |
+
+New themes are added in `hooks/themes.ts` (copy the `starter` block) and listed in the `theme` options of `.claude-plugin/plugin.json`.
 
 ## What you get
 
-- **A moving backdrop** per theme (embers, motes or rain), with a flare of sparks where you click the bare background. It holds still if your system asks for reduced motion.
+- **A moving backdrop** per theme (rising embers, drifting motes or rain), with a flare of sparks where you click the bare background. It holds still if your system asks for reduced motion.
 - **Torch-lit message frames:** your messages sit in bronze frames whose glow varies from one message to the next. Headings are set in serif.
 - **Warden NPCs** from Hollowmere:
   - The strip above the prompt shows the Warden of the Mere when idle and the Lantern-bearer while Claude works.
@@ -38,7 +38,7 @@ claude plugin install baredrop-themes --marketplace baredrop-in/baredrop-claude-
 ## Use
 
 - `/baredrop-theme` lights the theme and says whether the app is drawing it.
-- `/dark-myth`, `/hollowmere` or `/singhasan-storm` switches theme for this session (same as `/baredrop-theme <name>`).
+- `/baredrop-theme <theme>` switches theme for this session.
 - `/baredrop-theme off` clears it.
 
 Defaults live in the plugin's settings (the config menu, under `baredrop-themes`):
