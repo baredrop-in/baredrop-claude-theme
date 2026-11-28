@@ -1,0 +1,48 @@
+{
+  "name": "baredrop-themes",
+  "version": "1.0.0",
+  "description": "Dark-myth themes for the Claude desktop app from the BareDrop worlds: moving backdrops, torch-lit message frames, and warden NPCs that show what Claude is doing.",
+  "author": { "name": "BareDrop" },
+  "license": "MIT",
+  "keywords": ["theme", "dark", "fantasy", "baredrop"],
+  "userConfig": {
+    "enabled": {
+      "type": "boolean",
+      "title": "BareDrop theme",
+      "description": "Turn the BareDrop look on or off.",
+      "default": true
+    },
+    "theme": {
+      "type": "string",
+      "title": "Theme",
+      "description": "dark-myth (embers over a hearth), hollowmere (lantern and ghost motes), singhasan-storm (slate night and rain).",
+      "options": ["dark-myth", "hollowmere", "singhasan-storm"],
+      "default": "dark-myth"
+    },
+    "particles": {
+      "type": "string",
+      "title": "Background particles",
+      "description": "How much drifts across the background.",
+      "options": ["off", "sparse", "normal", "dense"],
+      "default": "normal"
+    },
+    "npcs": {
+      "type": "boolean",
+      "title": "Warden NPCs",
+      "description": "Wardens in the strip above the prompt, while Claude thinks, and beside questions.",
+      "default": true
+    },
+    "clickSparks": {
+      "type": "boolean",
+      "title": "Sparks on click",
+      "description": "A flare of sparks where you click the bare background.",
+      "default": true
+    },
+    "sound": {
+      "type": "boolean",
+      "title": "Ambience",
+      "description": "A very quiet hum and soft cues; the desktop app plays them once you press the speaker in the title bar.",
+      "default": true
+    }
+  }
+}

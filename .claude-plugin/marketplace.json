@@ -1,0 +1,6 @@
+{
+  "name": "baredrop-claude-theme",
+  "owner": { "name": "BareDrop" },
+  "description": "BareDrop dark-myth themes for the Claude desktop app.",
+  "plugins": [{ "name": "baredrop-themes", "source": "./", "description": "Dark-myth themes for the Claude desktop app, with moving backdrops and warden NPCs." }]
+}
