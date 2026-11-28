@@ -20,6 +20,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Exception: the warden artwork embedded in hooks/npcs.ts (from BareDrop
-Hollowmere) is (c) BareDrop, all rights reserved, and is not covered by the
-MIT license above. It may be used only as part of this plugin.
+Exception: the artwork in art/, design/art/, hooks/cast/ and docs/moments/
+(the Singhasan gods, Herald and flagship, and the Hollowmere wardens and
+ghosts from BareDrop) is (c) BareDrop, all rights reserved, and is not covered
+by the MIT license above. It may be used only as part of this plugin.
