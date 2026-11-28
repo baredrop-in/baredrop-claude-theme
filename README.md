@@ -2,6 +2,8 @@
 
 Themes for the Claude desktop app from the BareDrop worlds. Each restyles every part of Claude a mod can reach, and brings the games' characters on screen at the right moments to say, in one line, what Claude is doing. Drama frames the work and never covers it.
 
+See the themes at **[baredrop.in/claude-themes](https://baredrop.in/claude-themes)**.
+
 | Theme | Name | World |
 | --- | --- | --- |
 | `singhasan` | Throne of Storms | A storm sea at night, the island with the empty throne, four gods in the clouds |
