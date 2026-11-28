@@ -86,7 +86,7 @@ The images below are still frames of each moment's backdrop, rendered from the p
 
 ## What it restyles
 
-- **Colours:** every token, git colours and the code theme.
+- **Colours:** every token and the git colours.
 - **Backdrop:** a moving scene with glass, and sparks where you click.
 - **Sound:** ambience and cues.
 - **Message styles:** user and assistant messages, headings, tool rows.

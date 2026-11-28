@@ -39,6 +39,10 @@ export const live = {
   noticeRow: null as string | null,
 }
 
+/** Previews carry a seq but no real binding; they never write the journal. */
+export const previews = new Set<number>()
+const isPreview = (m: Moment) => previews.has(m.seq)
+
 export const realm = (): Realm | null => (live.cfg.theme === 'starter' ? null : live.cfg.theme)
 
 export const hasCast = (): boolean => live.isOn && live.cfg.characters && realm() !== null
@@ -123,11 +127,12 @@ export async function play($: EngineInterface, moments: readonly Moment[]) {
       await swapCue($, 'tool', { layers: [{ wave: 'sine', notes: [EVIDENCE_NOTES[m.data.evidence]], gain: 0.06, release: 0.4 }] })
     }
     if ((m.id === 'opening' || m.id === 'camp') && !live.hasOpened) {
+      // The send cue plays for the opening only; drop it once the moment is under way.
       live.hasOpened = true
-      await applyTheme($, true)
+      $.clock.after(MOMENT_MS[m.id], () => void applyTheme($, true))
     }
-    if (m.id === 'naming' && m.data.isFirstPage === true && m.data.ghost !== undefined) {
-      $.ui.toast(`New page in the journal: ${ghostById(m.data.ghost)?.name ?? m.data.ghost}`)
+    if (m.id === 'naming' && m.data.ghost !== undefined && !isPreview(m)) {
+      if (m.data.isFirstPage === true) $.ui.toast(`New page in the journal: ${ghostById(m.data.ghost)?.name ?? m.data.ghost}`)
       await saveJournal($)
     }
     if (m.card && live.cfg.characters) {

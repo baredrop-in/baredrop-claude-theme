@@ -233,7 +233,8 @@ export const admit = (s: DirectorState, id: MomentId, data: MomentData, now: num
   if (s.drama === 'quiet' && !QUIET_KEEPS.has(id)) return null
 
   const muted = s.questionOpen && SCARY.has(id)
-  let card = !CARDLESS.has(id) && opts.wantsCard !== false && !muted
+  // Nothing steps in while a question waits.
+  let card = !CARDLESS.has(id) && opts.wantsCard !== false && !s.questionOpen
 
   if (card && !UNCAPPED.has(id)) {
     card = now - s.lastCardAt >= CARD_COOLDOWN_MS

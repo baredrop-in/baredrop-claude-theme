@@ -23,7 +23,7 @@ import {
   type MomentData,
   type MomentId,
 } from './director.js'
-import { applyTheme, armBigDone, hasCast, live, loadJournal, play, realm, resetDirector } from './live.js'
+import { applyTheme, armBigDone, hasCast, live, loadJournal, play, previews, realm, resetDirector } from './live.js'
 import { CHRONICLE, JOURNAL } from './render/pane.js'
 import { isThemeId, THEMES, type ThemeId } from './themes.js'
 
@@ -72,6 +72,7 @@ export async function preview($: EngineInterface, id: MomentId): Promise<string>
   live.dir.seq += 1
   const m: Moment = { id, seq: live.dir.seq, at: now, data: SAMPLE[id] ?? {}, card: true, muted: false }
   live.dir.moments = [...live.dir.moments, m].slice(-8)
+  previews.add(m.seq)
   if (id === 'court' || id === 'salt-line') live.previewQuestionUntil = now + 4_000
   await play($, [m])
   return `Playing ${id} in ${THEMES[owner].label}.`
@@ -116,7 +117,8 @@ export function wireEvents(on: On) {
   on('tool.call', async ($, e, next) => {
     const id = e.tool_use_id
     const tool = String(e.tool)
-    const input = (e as { input?: unknown }).input
+    // A tool's arguments sit flat on the event beside its name and id.
+    const { tool: _tool, tool_use_id: _id, agentId: _agent, ...input } = e as Record<string, unknown>
     const isSub = e.agentId !== undefined
     const cast = hasCast() && !isSub
 

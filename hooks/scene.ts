@@ -246,7 +246,8 @@ const storm = (input: SceneInput): string => {
 
   // Fleets: one ship per subagent, lanterns lit on return.
   const fleets = input.fleets ?? []
-  fleets.slice(-6).forEach((f, i) => {
+  // Four ships at most keeps the worst-case scene well under the 131,072-character limit.
+  fleets.slice(-4).forEach((f, i) => {
     const x = i % 2 === 0 ? 560 - i * 70 : 1040 + i * 70
     const sail = f.god !== null ? GOD[f.god].colors.main : HERALD.bronze
     const out = f.state === 'out'
