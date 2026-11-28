@@ -13,11 +13,15 @@ const AUREX = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit'])
 const TITANOR = new Set(['Bash', 'BashOutput', 'KillShell', 'KillBash'])
 const VOCARO = new Set(['WebSearch', 'WebFetch'])
 const FIDELION = new Set(['TodoWrite', 'TaskCreate', 'TaskUpdate', 'Skill', 'AskUserQuestion'])
+// The Claude desktop app keeps its task list with its own plan tools.
+export const isPlanTool = (tool: string): boolean => /(^|__)(update_plan|wrap_up)$/.test(tool)
+
 const HERALD = new Set(['Read', 'Grep', 'Glob', 'LS', 'NotebookRead'])
 const FLEET = new Set(['Agent', 'Task'])
 
 /** Who owns a tool in Singhasan. Unknown tools go to the Herald as "an unnamed rite". */
 export const ownerOf = (tool: string): Owner => {
+  if (isPlanTool(tool)) return 'fidelion'
   if (AUREX.has(tool)) return 'aurex'
   if (TITANOR.has(tool)) return 'titanor'
   if (VOCARO.has(tool) || tool.startsWith('mcp__')) return 'vocaro'
@@ -28,7 +32,7 @@ export const ownerOf = (tool: string): Owner => {
 }
 
 export const isKnownTool = (tool: string): boolean =>
-  [AUREX, TITANOR, VOCARO, FIDELION, HERALD, FLEET].some(set => set.has(tool)) || tool.startsWith('mcp__')
+  [AUREX, TITANOR, VOCARO, FIDELION, HERALD, FLEET].some(set => set.has(tool)) || isPlanTool(tool) || tool.startsWith('mcp__')
 
 const EVIDENCE_OF: Record<string, Evidence> = {
   Bash: 'bell',
@@ -56,7 +60,7 @@ const EVIDENCE_OF: Record<string, Evidence> = {
 }
 
 /** Which evidence a tool leaves in Hollowmere: every `mcp__` tool and anything else is Water. */
-export const evidenceOf = (tool: string): Evidence => EVIDENCE_OF[tool] ?? 'water'
+export const evidenceOf = (tool: string): Evidence => (isPlanTool(tool) ? 'candle' : EVIDENCE_OF[tool] ?? 'water')
 
 /** Spinner stage of a god from its calls this turn: 0 unseen, 1 lightning, 2 shadow, 3 risen. */
 export const stageOf = (calls: number): 0 | 1 | 2 | 3 => (calls >= 5 ? 3 : calls >= 3 ? 2 : calls >= 1 ? 1 : 0)

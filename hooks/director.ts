@@ -8,6 +8,7 @@ import {
   consistentGhosts,
   evidenceOf,
   holderOf,
+  isPlanTool,
   nameGhost,
   ownerOf,
   provinceFor,
@@ -151,6 +152,8 @@ export type DirectorState = {
   sworn: number
   cracked: number[]
   tasks: Record<string, string>
+  /** The desktop app's plan, step titles in order (its plan tool names steps by number). */
+  plan: string[]
   agents: Record<string, AgentRecord>
   lastCardAt: number
   lastGlimpseAt: number
@@ -202,6 +205,7 @@ export const createDirector = (realm: Realm, drama: Drama = 'cinematic', scares:
   sworn: 0,
   cracked: [],
   tasks: {},
+  plan: [],
   agents: {},
   lastCardAt: Number.NEGATIVE_INFINITY,
   lastGlimpseAt: Number.NEGATIVE_INFINITY,
@@ -345,9 +349,52 @@ export type ToolEnd = {
   errorLine?: string
 }
 
+/**
+ * The Claude desktop app's plan tool: a whole list (`items`), `advance` (the step in
+ * progress is done, the next starts), `done`/`start` by 1-based step number, and
+ * `wrap_up`, which checks off the step still in progress. Returns the steps it
+ * completes and records the rest of their states.
+ */
+const planCompleted = (s: DirectorState, tool: string, o: Record<string, unknown>): { key: string; title: string }[] => {
+  const out: { key: string; title: string }[] = []
+  const complete = (key: string | undefined) => {
+    if (key !== undefined && key !== '' && s.tasks[key] !== 'completed') out.push({ key, title: key })
+  }
+  const current = () => s.plan.find(k => s.tasks[k] === 'in_progress')
+
+  if (/wrap_up$/.test(tool)) {
+    complete(current())
+    return out
+  }
+  if (Array.isArray(o.items)) {
+    const items = (o.items as Record<string, unknown>[]).map(it => ({ key: String(it.content ?? ''), status: String(it.status ?? 'pending') })).filter(it => it.key !== '')
+    // A new list replaces the plan: steps it dropped no longer count toward "every task done".
+    for (const key of s.plan) if (!items.some(it => it.key === key) && s.tasks[key] !== 'completed') delete s.tasks[key]
+    s.plan = items.map(it => it.key)
+    for (const it of items) {
+      if (it.status === 'completed') complete(it.key)
+      else if (s.tasks[it.key] !== 'completed') s.tasks[it.key] = it.status
+    }
+  }
+  if (Array.isArray(o.done)) for (const n of o.done as number[]) complete(s.plan[n - 1])
+  if (o.advance === true) {
+    const cur = current()
+    complete(cur)
+    const next = s.plan.find(k => k !== cur && (s.tasks[k] ?? 'pending') === 'pending')
+    if (next !== undefined) s.tasks[next] = 'in_progress'
+  }
+  if (typeof o.start === 'number') {
+    const key = s.plan[o.start - 1]
+    if (key !== undefined && s.tasks[key] !== 'completed') s.tasks[key] = 'in_progress'
+  }
+  return out
+}
+
 /** Task ids or titles a call marks completed. */
-const completedBy = (tool: string, input: unknown): { key: string; title: string }[] => {
+const completedBy = (s: DirectorState, tool: string, input: unknown): { key: string; title: string }[] => {
   const o = (input ?? {}) as Record<string, unknown>
+
+  if (isPlanTool(tool)) return planCompleted(s, tool, o)
 
   if (tool === 'TaskUpdate' && o.status === 'completed') {
     const key = String(o.taskId ?? o.id ?? '')
@@ -420,7 +467,7 @@ export const onToolEnd = (s: DirectorState, call: ToolEnd, now: number): Moment[
   }
 
   if (!call.isError) {
-    for (const done of completedBy(call.tool, call.input)) {
+    for (const done of completedBy(s, call.tool, call.input)) {
       if (s.tasks[done.key] === 'completed') continue
       s.tasks[done.key] = 'completed'
       s.turn.tasksDone += 1

@@ -65,11 +65,11 @@ Each tool belongs to a god. In a turn, a god with 1–2 calls shows only in the 
 | Aurex, the Golden Hand | Write, Edit, MultiEdit, NotebookEdit | "Aurex strikes new coin", "Aurex reshapes the gold" |
 | Titanor, the Iron Will | Bash, background runs | "Titanor bends the iron", "Titanor holds the line" |
 | Vocaro, the Voice | WebSearch, WebFetch, every MCP tool, the reply | "Vocaro gathers the voices", "Vocaro hears a far court", "Vocaro speaks" |
-| Fidelion, the Oathkeeper | TodoWrite, tasks, Skill, AskUserQuestion | "Fidelion takes the oath"; stands above every question |
+| Fidelion, the Oathkeeper | TodoWrite, tasks, the desktop app's task list, Skill, AskUserQuestion | "Fidelion takes the oath"; stands above every question |
 | The Herald | Read, Grep, Glob, LS, unknown tools; narrates the band | "The Herald reads the tablets", "The Herald searches the scrolls" |
 | The Fleets | Agent and Task (subagents) | A ship per subagent, lantern lit when it returns |
 
-Completed tasks swear the nine provinces in board order: Ironhold, Twin Rivers, Thornwood, The Salt Coast, Ashfall Steppe, The Red Dunes, Skyreach, Hollowmere, The Fallen Capital. A failed tool lets the storm crack one until the next success.
+Completed tasks swear the nine provinces in board order (a todo item or task marked done, or a step ticked off in the desktop app's task list): Ironhold, Twin Rivers, Thornwood, The Salt Coast, Ashfall Steppe, The Red Dunes, Skyreach, Hollowmere, The Fallen Capital. A failed tool lets the storm crack one until the next success.
 
 ### Hollowmere · The Drowned Manor
 
@@ -92,7 +92,7 @@ Every tool leaves evidence:
 | Slate | Write, Edit |
 | Shell | WebSearch, WebFetch |
 | Motes | Agent, Task |
-| Candle | TodoWrite, tasks, Skill |
+| Candle | TodoWrite, tasks, the desktop app's task list, Skill |
 | Salt | AskUserQuestion |
 | Water | MCP tools and anything else |
 

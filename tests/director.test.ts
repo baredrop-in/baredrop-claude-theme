@@ -142,3 +142,23 @@ test('hollowmere: the naming fills a journal page once', async () => {
   expect(second[0]?.data.isFirstPage).toBe(false)
   expect(s.pages.latchling?.times).toBe(2)
 })
+
+test("director: the desktop app's plan tool swears provinces (items, advance, done, wrap_up)", async () => {
+  const s = createDirector('singhasan')
+  onPrompt(s, 0)
+  const PLAN = 'mcp__ccd_turn__update_plan'
+  expect(ownerOf(PLAN)).toBe('fidelion')
+  const steps = ['Read the code', 'Fix the bug', 'Run the tests', 'Write the notes']
+  call(s, PLAN, 1, { items: steps.map((content, i) => ({ content, status: i === 0 ? 'in_progress' : 'pending' })), scope: 'first_task' })
+  expect(s.sworn).toBe(0)
+  const a = call(s, PLAN, 100_000, { advance: true }).filter(m => m.id === 'province-swears')
+  expect(a.map(m => m.data.title)).toEqual(['Read the code'])
+  call(s, PLAN, 200_000, { done: [2], start: 3 })
+  expect(s.sworn).toBe(2)
+  const w = call(s, 'mcp__ccd_turn__wrap_up', 300_000, { recap: 'done' }).filter(m => m.id === 'province-swears')
+  expect(w.map(m => m.data.title)).toEqual(['Run the tests'])
+  // A fresh list that repeats a finished step does not swear it twice.
+  call(s, PLAN, 400_000, { items: steps.map(content => ({ content, status: 'completed' })), scope: 'continuation' })
+  expect(s.sworn).toBe(4)
+  expect(s.tasks['Write the notes']).toBe('completed')
+})
