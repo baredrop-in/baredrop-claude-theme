@@ -38,7 +38,7 @@ claude plugin install baredrop-themes --marketplace baredrop-in/baredrop-claude-
 ## Use
 
 - `/baredrop-theme` lights the theme and says whether the app is drawing it.
-- `/baredrop-theme hollowmere` switches theme for this session. The other names are `dark-myth` and `singhasan-storm`.
+- `/dark-myth`, `/hollowmere` or `/singhasan-storm` switches theme for this session (same as `/baredrop-theme <name>`).
 - `/baredrop-theme off` clears it.
 
 Defaults live in the plugin's settings (the config menu, under `baredrop-themes`):

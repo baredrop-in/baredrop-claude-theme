@@ -85,6 +85,14 @@ async function applyTheme($: EngineInterface): Promise<string> {
   }
 }
 
+async function switchTheme($: EngineInterface, id: ThemeId): Promise<string> {
+  cfg = { ...cfg, theme: id }
+  isOn = true
+  $.ui.invalidate('ui.render')
+
+  return applyTheme($)
+}
+
 export const register: Register = (on, options) => {
   cfg = readConfig(options)
   isOn = cfg.enabled
@@ -94,6 +102,9 @@ export const register: Register = (on, options) => {
       name: 'baredrop-theme',
       description: 'Light the BareDrop theme: dark-myth, hollowmere, singhasan-storm, or off',
     })
+    await $.command.register({ name: 'dark-myth', description: 'BareDrop theme: the Arena, embers over a hearth' })
+    await $.command.register({ name: 'hollowmere', description: 'BareDrop theme: one lantern, pale-violet ghost motes' })
+    await $.command.register({ name: 'singhasan-storm', description: 'BareDrop theme: slate-blue night, bronze, slow rain' })
 
     if (isOn) {
       await applyTheme($)
@@ -117,14 +128,13 @@ export const register: Register = (on, options) => {
       return { text: `No theme called "${arg}". Try dark-myth, hollowmere or singhasan-storm.` }
     }
 
-    if (isThemeId(arg)) {
-      cfg = { ...cfg, theme: arg }
-    }
-    isOn = true
-    $.ui.invalidate('ui.render')
-
-    return { text: await applyTheme($) }
+    return { text: await switchTheme($, isThemeId(arg) ? arg : cfg.theme) }
   })
+
+  // One command per theme, so /hollowmere works on its own.
+  on('command.run', { command: 'dark-myth' }, async $ => ({ text: await switchTheme($, 'dark-myth') }))
+  on('command.run', { command: 'hollowmere' }, async $ => ({ text: await switchTheme($, 'hollowmere') }))
+  on('command.run', { command: 'singhasan-storm' }, async $ => ({ text: await switchTheme($, 'singhasan-storm') }))
 
   // ── The backdrop: the theme's particles, and a flare where you click ──
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
