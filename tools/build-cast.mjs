@@ -1,12 +1,12 @@
 // Copies the Hollowmere art from the sibling game repo into hooks/cast/hollowmere.ts,
 // checking each file against the backdrop SVG rules first.
-// node tools/build-cast.mjs [path to baredrop-arena/UI/hollowmere/art]
+// node tools/build-cast.mjs [path to baredrop-arena/client/public/hollowmere]
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { checkSvg } from './svg-rules.mjs'
 
-const ART = process.argv[2] ?? '../baredrop-arena/UI/hollowmere/art'
+const ART = process.argv[2] ?? '../baredrop-arena/client/public/hollowmere'
 const problems = []
 
 const tidy = s =>
@@ -39,7 +39,7 @@ const ghostIds = [
 ].sort()
 
 let out =
-  '// Hollowmere art (c) BareDrop, copied from baredrop-arena/UI/hollowmere/art by tools/build-cast.mjs.\n' +
+  '// Hollowmere art (c) BareDrop, copied from baredrop-arena/client/public/hollowmere by tools/build-cast.mjs.\n' +
   '// Do not edit by hand. Not covered by the MIT licence: see LICENSE.\n\n'
 out += 'export const WARDEN_ART = {\n'
 for (const [k, f] of Object.entries(wardens)) out += `  ${k}: ${JSON.stringify(read(f))},\n`

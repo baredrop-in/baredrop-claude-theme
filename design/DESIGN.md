@@ -91,7 +91,7 @@ A normal turn end (no Ascension): the Herald names the holder in the band ("Aure
 
 ## 3. Hollowmere · The Drowned Manor
 
-### Cast (the game's own art, `baredrop-arena/UI/hollowmere/art`)
+### Cast (the game's own art, `baredrop-arena/client/public/hollowmere`)
 
 | Figure | File | Part of the turn | Trim |
 | --- | --- | --- | --- |

@@ -4,7 +4,7 @@ Build the BareDrop Claude themes v3.0.0 in this repo (baredrop-in/baredrop-claud
 1. `design/DESIGN.md`: the full design in words. It is the spec; follow it exactly, including every line of copy, colour, timing and sound value.
 2. The visual design: https://claude.ai/artifact/47HjQZsNL8xswDGzV9vGCt (if you can open it). Where it and DESIGN.md differ, DESIGN.md wins.
 3. `design/art/singhasan/*.svg`: reference drawings of the four gods, the Herald and the flagship (silhouette, pose, colours).
-4. The Hollowmere art in the sibling game repo: `../baredrop-arena/UI/hollowmere/art/wardens/*.svg`, `../baredrop-arena/UI/hollowmere/art/ghosts/*_glimpse.svg` and `*_hunt.svg` (all 24 ghosts), `../baredrop-arena/UI/hollowmere/ghosts.json` and `GHOSTS.md` (evidence matrix), and `art/STYLE.md` (art brief).
+4. The Hollowmere art in the sibling game repo: `../baredrop-arena/client/public/hollowmere/wardens/*.svg`, `../baredrop-arena/client/public/hollowmere/ghosts/*_glimpse.svg` and `*_hunt.svg` (all 24 ghosts), `../baredrop-arena/UI/hollowmere/ghosts.json` and `GHOSTS.md` (evidence matrix), and `art/STYLE.md` (art brief).
 5. The plugin-authoring skill and its reference for mods (theme.set, style, sound, ui.render components, ui.place, ui.open panes, ContextMenu, toast/status/notify, $.state, commands). Check every API you use against `.claude-plugin/types/claude-code/index.d.ts`; never guess a prop.
 6. The current code: `hooks/register.tsx`, `hooks/themes.ts`, `hooks/scene.ts`, `hooks/npcs.ts`, `hooks/make-colors.*`, `.claude-plugin/plugin.json`, `README.md`.
 

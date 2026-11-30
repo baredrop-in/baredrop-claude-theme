@@ -1,9 +1,9 @@
 {
-  "canonVersion": 6,
+  "canonVersion": 8,
   "note": "Which BareDrop Canon things this folder uses (D:/bareDrop/canon). Edit uses by hand; pins change only through canon.mjs pin.",
   "pins": {
     "brand.name": "fbfbcd1f76c81f3f",
-    "brand.logo-files": "19047f9b13f5201d",
+    "brand.logo-files": "4825ba8092c68273",
     "brand.world": "4b5f0cb7fcd47a59",
     "brand.studio-voice": "ffb40c6dcff269c4",
     "brand.studio-look": "8ae0e3e243c0abe2",
@@ -59,7 +59,7 @@
     "hollowmere.safety": "2802893e50a78949",
     "hollowmere.ghosts": "d0e4fa101d769953",
     "hollowmere.match-length": "d021adb9dfc3603a",
-    "hollowmere.design-source": "b6360ffbf7a04ef2",
+    "hollowmere.design-source": "ff992fa52e53f6b2",
     "hollowmere.artifact": "1031bb9289821680",
     "hollowmere.status": "dc4f9d04b8e59e3f",
     "hollowmere.sound": "5a0ff2975df53b36",

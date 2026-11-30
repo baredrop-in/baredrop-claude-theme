@@ -216,7 +216,7 @@ When you change the plugin yourself, bump `version` in `.claude-plugin/plugin.js
 
 - `claude plugin validate .` and `claude plugin test .` validate the plugin and run its tests: the naming rule, god stages, holder ties, province order, card cooldowns, `checkColors`, and every card on terminal and desktop.
 - `tsc -p .` type-checks it, once Claude Code has laid its types in `.claude-plugin/types/`.
-- `node tools/build-cast.mjs <path to baredrop-arena/UI/hollowmere/art>` re-copies the Hollowmere art.
+- `node tools/build-cast.mjs <path to baredrop-arena/client/public/hollowmere>` re-copies the Hollowmere art.
 - `node tools/build-singhasan.mjs` re-embeds `art/singhasan/*.svg`.
 - The design lives in `design/DESIGN.md`.
 
