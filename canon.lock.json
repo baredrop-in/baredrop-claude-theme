@@ -1,5 +1,5 @@
 {
-  "canonVersion": 8,
+  "canonVersion": 11,
   "note": "Which BareDrop Canon things this folder uses (D:/bareDrop/canon). Edit uses by hand; pins change only through canon.mjs pin.",
   "pins": {
     "brand.name": "fbfbcd1f76c81f3f",
