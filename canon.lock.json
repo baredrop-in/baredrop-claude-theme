@@ -1,5 +1,5 @@
 {
-  "canonVersion": 5,
+  "canonVersion": 6,
   "note": "Which BareDrop Canon things this folder uses (D:/bareDrop/canon). Edit uses by hand; pins change only through canon.mjs pin.",
   "pins": {
     "brand.name": "fbfbcd1f76c81f3f",
@@ -39,10 +39,10 @@
     "singhasan.court-lines": "983dab705e90e192",
     "singhasan.quick-match": "729e3162f890d730",
     "singhasan.ranked": "962ffa30d4793a18",
-    "singhasan.rulebook": "cd8b98c9ec5fd145",
+    "singhasan.rulebook": "715906f48989d01e",
     "singhasan.profile-cards": "9d5089bd9074ef00",
     "singhasan.god-art": "f5ce982b73d03931",
-    "singhasan.arena-artifact": "04bbc0abf4e096b8",
+    "singhasan.arena-artifact": "94d257d2a69ba1fc",
     "singhasan.story": "280d171a11ba504a",
     "singhasan.theme": "a9b4e1356801e1d9",
     "singhasan.access": "f3faf0d7c8d4bfae",
@@ -60,22 +60,20 @@
     "hollowmere.ghosts": "d0e4fa101d769953",
     "hollowmere.match-length": "d021adb9dfc3603a",
     "hollowmere.design-source": "b6360ffbf7a04ef2",
-    "hollowmere.artifact": "665403db2b260e29",
+    "hollowmere.artifact": "1031bb9289821680",
     "hollowmere.status": "dc4f9d04b8e59e3f",
     "hollowmere.sound": "5a0ff2975df53b36",
-    "singhasan.artifact.arena": "c442439ea34aa6f7",
-    "singhasan.artifact.rulebook": "9506ffd5c1c42227",
     "hollowmere.artifact.design": "80cccb7fb14099a7",
     "hollowmere.artifact.ghosts": "f1ea70a165c1b730",
     "hollowmere.artifact.art-sheet": "e2e8c32e5846ad54",
-    "hollowmere.artifact.feel-pass": "004b80fcad13e0b8",
     "hollowmere.artifact.wave2": "e48921cbdc78ebdc",
     "hollowmere.artifact.v3-fixes": "eb562ff7bca13be8",
     "hollowmere.artifact.feel-boards": "fb06a29afe517c8a",
     "hollowmere.artifact.room-page": "fd18226d9a9355f6",
     "hollowmere.artifact.screens": "e14e2ba60101703f",
     "brand.artifact.claude-themes": "36b2cdb07c589daa",
-    "brand.artifact.studio": "b31aac14587a9d1d"
+    "brand.artifact.studio": "b31aac14587a9d1d",
+    "singhasan.artifact.rulebook": "614cb44399f7b4f1"
   },
   "uses": [
     {
@@ -142,19 +140,17 @@
         "hollowmere.artifact",
         "hollowmere.status",
         "hollowmere.sound",
-        "singhasan.artifact.arena",
-        "singhasan.artifact.rulebook",
         "hollowmere.artifact.design",
         "hollowmere.artifact.ghosts",
         "hollowmere.artifact.art-sheet",
-        "hollowmere.artifact.feel-pass",
         "hollowmere.artifact.wave2",
         "hollowmere.artifact.v3-fixes",
         "hollowmere.artifact.feel-boards",
         "hollowmere.artifact.room-page",
         "hollowmere.artifact.screens",
         "brand.artifact.claude-themes",
-        "brand.artifact.studio"
+        "brand.artifact.studio",
+        "singhasan.artifact.rulebook"
       ]
     }
   ],
